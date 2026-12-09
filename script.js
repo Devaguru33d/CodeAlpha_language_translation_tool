@@ -8,7 +8,7 @@ async function translateText() {
         return;
     }
 
-    let url = `https://api.mymemory.translated.net/get?q=${text}&langpair=${source}|${target}`;
+    let url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(source)}|${encodeURIComponent(target)}`;
 
     try {
         let res = await fetch(url);
